@@ -19,24 +19,26 @@ const App = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [checkingAuth, setCheckingAuth] = useState(true);
 
-  // Show server wake-up notification immediately
-  useEffect(() => {
-    if (
-      import.meta.env.PROD &&
-      !sessionStorage.getItem("server-wakeup")
-    ) {
-      toast.info(
-        "Our server may take up to 50 seconds to respond after inactivity. This happens because our free hosting service (Render) temporarily puts the server to sleep when it isn't being used. Please wait while it wakes up. Thank you for your patience!",
-        {
-          autoClose: 7000,
-          position: "top-center",
-          toastId: "server-wakeup",
-        }
-      );
+  /*** 
+    // Show server wake-up notification immediately
+    useEffect(() => {
+      if (
+        import.meta.env.PROD &&
+        !sessionStorage.getItem("server-wakeup")
+      ) {
+        toast.info(
+          "Our server may take up to 50 seconds to respond after inactivity. This happens because our free hosting service (Render) temporarily puts the server to sleep when it isn't being used. Please wait while it wakes up. Thank you for your patience!",
+          {
+            autoClose: 7000,
+            position: "top-center", 
+            toastId: "server-wakeup",
+          }
+        );
 
-      sessionStorage.setItem("server-wakeup", "shown");
-    }
-  }, []);
+        sessionStorage.setItem("server-wakeup", "shown");
+      }
+    }, []);
+  */
 
   // Check authentication
   useEffect(() => {

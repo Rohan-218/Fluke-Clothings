@@ -30,20 +30,26 @@ const App = () => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  useEffect(() => {
-    if (import.meta.env.PROD && !sessionStorage.getItem("server-wakeup")) {
-      toast.info(
-        "Our server may take up to 50 seconds to respond after inactivity. This happens because our free hosting service (Render) temporarily puts the server to sleep when it isn't being used. Please wait while it wakes up. Thank you for your patience!",
-        {
-          autoClose: 7000,
-          position: "top-center",
-          toastId: "server-wakeup",
-        }
-      );
+  /*** 
+    // Show server wake-up notification immediately
+    useEffect(() => {
+      if (
+        import.meta.env.PROD &&
+        !sessionStorage.getItem("server-wakeup")
+      ) {
+        toast.info(
+          "Our server may take up to 50 seconds to respond after inactivity. This happens because our free hosting service (Render) temporarily puts the server to sleep when it isn't being used. Please wait while it wakes up. Thank you for your patience!",
+          {
+            autoClose: 7000,
+            position: "top-center", 
+            toastId: "server-wakeup",
+          }
+        );
 
-      sessionStorage.setItem("server-wakeup", "shown");
-    }
-  }, []);
+        sessionStorage.setItem("server-wakeup", "shown");
+      }
+    }, []);
+  */
 
   return (
     <div className={isPaymentReturnPage ? "min-h-screen" : "px-4 sm:px-[5vw] md:px-[7vw] lg:px-[9vw]"}>
@@ -53,7 +59,7 @@ const App = () => {
         <>
           <Navbar />
           {pathname === "/" && (
-            <div className="h-[68px] sm:hidden"></div>
+            <div className="h-17 sm:hidden"></div>
           )}
           <SearchBar />
         </>
