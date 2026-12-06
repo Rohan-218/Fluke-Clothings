@@ -19,7 +19,7 @@ const authenticateToken = async (req, res) => {
   if (!token) {
     res.status(401).json({
       success: false,
-      message: "Unauthorized",
+      message: "No active session found.",
     });
 
     return null;
